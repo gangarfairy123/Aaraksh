@@ -14,10 +14,7 @@ from flask import Flask, request, jsonify
 # -------------------------------
 # SET TESSERACT PATH
 # -------------------------------
-if os.name == "nt":
-    pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-else:
-    pytesseract.pytesseract.tesseract_cmd = "/usr/bin/tesseract"
+# pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
 # -------------------------------
 # FITZ / PYMUPDF VALIDATION
@@ -299,6 +296,8 @@ def generate_summary(results):
             "risk": "High",
             "message": "Multiple abnormalities were detected. A medical consultation is recommended."
         }
+    print("🔥 OCR GEMINI CALLED")
+    print("API KEY:", GEMINI_API_KEY)
 
 
 # -------------------------------
@@ -455,5 +454,4 @@ def analyze_report():
         print("❌ ROUTE ERROR:", str(e))
         print(traceback.format_exc())
         return jsonify({"error": str(e)}), 500
-
 
